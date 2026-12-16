@@ -1,0 +1,4 @@
+pandas<3
+pyspark>=4.0
+pyarrow
+pytest

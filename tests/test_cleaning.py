@@ -22,7 +22,7 @@ def test_clean_status(spark):
 
 def test_parse_date_three_formats_and_garbage(spark):
     src = spark.createDataFrame([("2025-08-04",), ("15/02/2025",), ("Feb 14, 2025",), ("N/A",)], "order_date STRING")
-    got = parse_date(src).select(parse_date(src).order_date.cast("string")).collect()
+    got = parse_date(src).selectExpr("cast(order_date as string)").collect()
     assert [r[0] for r in got] == ["2025-08-04", "2025-02-15", "2025-02-14", None]
 
 
