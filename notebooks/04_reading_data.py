@@ -19,7 +19,7 @@ ddl = "order_id INT, customer_id INT, order_date STRING, amount DOUBLE, status S
 for mode in ("PERMISSIVE", "DROPMALFORMED"):
     d = spark.read.csv(f"{RAW}/orders.csv", header=True, schema=ddl, mode=mode, multiLine=True, escape='"',
                        columnNameOfCorruptRecord="_corrupt")
-    print(mode, "count():", d.count(), "| rows with a parsed amount:", d.agg(F.count("amount")).first()[0], "| corrupt rows:", d.where("_corrupt is not null").count() if mode == "PERMISSIVE" else "n/a")
+    print(mode, "count():", d.count(), "| rows after collect():", len(d.collect()), "| rows with a parsed amount:", d.agg(F.count("amount")).first()[0], "| corrupt rows:", d.where("_corrupt is not null").count() if mode == "PERMISSIVE" else "n/a")
 try:
     spark.read.csv(f"{RAW}/orders.csv", header=True, schema=ddl.replace(", _corrupt STRING", ""), mode="FAILFAST", multiLine=True, escape='"').agg(F.count("amount")).first()
 except Exception as e:

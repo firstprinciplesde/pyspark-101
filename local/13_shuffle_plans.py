@@ -13,6 +13,7 @@ agg = orders.where("amount > 100").groupBy("city").agg(F.sum("amount").alias("to
 agg.explain("formatted")
 
 print("== 2. shuffle partitions: default 200 vs 8, AQE off, same query")
+spark.read.csv(os.path.join(DATA, "orders.csv"), header=True).groupBy("city").count().collect()   # warm-up, not timed
 for p in (200, 8):
     s = get_spark(f"p{p}", shuffle_partitions=p, aqe=False)
     s.conf.set("spark.sql.shuffle.partitions", str(p)); s.conf.set("spark.sql.adaptive.enabled", "false")
@@ -27,10 +28,12 @@ j.explain()
 spark.conf.set("spark.sql.autoBroadcastJoinThreshold", str(10 * 1024 * 1024))
 orders.join(F.broadcast(cust), "customer_id").explain()
 
+spark.conf.set("spark.sql.shuffle.partitions", "200")   # section 2 changed it; skew uses the default
 print("== 4. skew: one key holds about 60% of rows. Task times in the Stages tab show one long task")
 sk = spark.read.csv(os.path.join(DATA, "skewed_orders.csv"), header=True)
 spark.conf.set("spark.sql.autoBroadcastJoinThreshold", "-1")
 spark.conf.set("spark.sql.adaptive.enabled", "false")
+sk.join(cust, "customer_id").groupBy("segment").count().collect()   # warm-up, not timed
 _, n, dt = jobs_run(spark, lambda: sk.join(cust, "customer_id").groupBy("segment").count().collect())
 print(f"skewed join, AQE off: {dt:.2f}s")
 spark.conf.set("spark.sql.adaptive.enabled", "true")

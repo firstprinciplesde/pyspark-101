@@ -37,6 +37,7 @@ def cached():
     df.unpersist()
     return out
 
+careless(); one_pass(); cached()   # warm-up: the first run of anything is slow, so it is not timed
 for name, fn in [("careless (4 actions)", careless), ("one aggregate", one_pass), ("cache then 4 actions", cached)]:
     _, n, dt = jobs_run(spark, fn)
     print(f"{name:25} jobs={n:3}  seconds={dt:6.2f}")

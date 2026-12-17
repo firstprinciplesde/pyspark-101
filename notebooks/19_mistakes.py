@@ -27,9 +27,9 @@ timeit("built-in upper", lambda: o.select(F.sum(F.length(F.upper("city")))).coll
 def loop():
     df = o
     for i in range(60): df = df.withColumn(f"c{i}", F.col("amount") + i)
-    return df.select(F.sum("c59")).collect()
+    return df.agg(*[F.sum(f"c{i}") for i in range(60)]).collect()
 def once():
-    return o.select(F.sum(F.col("amount") + 59)).collect()
+    return o.select("*", *[(F.col("amount") + i).alias(f"c{i}") for i in range(60)]).agg(*[F.sum(f"c{i}") for i in range(60)]).collect()
 timeit("withColumn x60", loop); timeit("one select", once)
 t = time.perf_counter(); df = o
 for i in range(300): df = df.withColumn(f"c{i}", F.col("amount") + i)

@@ -5,6 +5,8 @@ from delta.tables import DeltaTable
 from pyspark.sql import functions as F
 S = "workspace.pyspark101"; T = f"{S}.api_demo"
 spark.sql(f"DROP TABLE IF EXISTS {T}")
+spark.sql(f"DROP TABLE IF EXISTS {T}_stream")
+dbutils.fs.rm("/Volumes/workspace/pyspark101/raw/ckpt_api", True)   # a re-created source table needs a fresh checkpoint
 
 # COMMAND ----------
 # MAGIC %md ## Create with a builder: columns, a generated column, comment, properties (identity columns: SQL only, shown in the next cell)
@@ -52,5 +54,7 @@ sq.awaitTermination(); print(spark.table(f"{T}_stream").count())
 # COMMAND ----------
 # MAGIC %md ## Convert a Parquet folder to Delta, and read a path
 # COMMAND ----------
-DeltaTable.convertToDelta(spark, "parquet.`/Volumes/workspace/pyspark101/raw/out/orders_pq`")
-print(DeltaTable.isDeltaTable(spark, "/Volumes/workspace/pyspark101/raw/out/orders_pq"))
+PQ = "/Volumes/workspace/pyspark101/raw/out/to_convert"      # its own folder, rebuilt every run
+dbutils.fs.rm(PQ, True); spark.table(T).write.parquet(PQ)
+DeltaTable.convertToDelta(spark, f"parquet.`{PQ}`")
+print(DeltaTable.isDeltaTable(spark, PQ))
