@@ -39,7 +39,7 @@ Three date formats, mixed-case status, a typo, quoted commas and line breaks ins
 | Folder | What it is | Where it runs |
 |---|---|---|
 | `data/make_data.py` | Generates the dataset (seed 101, no real data) | anywhere with Python |
-| `notebooks/00` to `19` | One Databricks source notebook per chapter group | Free Edition (serverless) |
+| `notebooks/00` to `20` | One Databricks source notebook per chapter group | Free Edition (serverless) |
 | `local/` | Scripts that open the Spark UI: job counts per action, careless actions, plans, shuffle partitions, broadcast, skew | your laptop (needs Java 17 or 21) |
 | `tests/` | pytest tests for the cleaning functions (`assertDataFrameEqual`) | your laptop |
 | `docs/interview-questions.md` | The 50 most asked questions with short answers and the coding questions | read |
