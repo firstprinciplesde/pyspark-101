@@ -60,17 +60,17 @@ Datasets "work in Python" and are "faster than DataFrames"; `fillna()` described
 ## Coding questions (solved live; each is tested in `pyspark-101` before the script quotes it)
 | # | Problem | Pattern | Tested |
 |---|---|---|---|
-| C1 | Top N per group | `row_number()` over `partitionBy(group).orderBy(desc)` then filter | pending |
-| C2 | Remove duplicates keeping the latest | window `row_number` with a tiebreaker, not `dropDuplicates` | pending |
-| C3 | Running total | `sum().over(partitionBy.orderBy.rowsBetween(unboundedPreceding, currentRow))` | pending |
-| C4 | Second highest per group | `dense_rank` = 2 | pending |
-| C5 | Explode and re-aggregate | `explode` then `groupBy` + `collect_list` | pending |
-| C6 | Pivot | `groupBy().pivot(col, values).agg()` | pending |
-| C7 | Null count per column | one `select` with `sum(col.isNull().cast("int"))` per column | pending |
-| C8 | Rows missing from another table | `left_anti` join | pending |
-| C9 | Sessionize clicks | `lag` for the gap, flag, running `sum` for the session id | pending |
-| C10 | Word count | `split`, `explode`, `groupBy().count()` | pending |
-| C11 | Flatten nested JSON | struct dot paths and `explode` | pending |
-| C12 | Rolling 7-day average | `rangeBetween` on a timestamp in seconds | pending |
-| C13 | Gaps and islands | row number difference trick | pending |
-| C14 | Join skewed keys | broadcast or salting | pending |
+| C1 | Top N per group | `row_number()` over `partitionBy(group).orderBy(desc)` then filter | pass |
+| C2 | Remove duplicates keeping the latest | window `row_number` with a tiebreaker, not `dropDuplicates` | pass |
+| C3 | Running total | `sum().over(partitionBy.orderBy.rowsBetween(unboundedPreceding, currentRow))` | pass |
+| C4 | Second highest per group | `dense_rank` = 2 | pass |
+| C5 | Explode and re-aggregate | `explode` then `groupBy` + `collect_list` | pass |
+| C6 | Pivot | `groupBy().pivot(col, values).agg()` | pass |
+| C7 | Null count per column | one `select` with `sum(col.isNull().cast("int"))` per column | pass |
+| C8 | Rows missing from another table | `left_anti` join | pass |
+| C9 | Sessionize clicks | `lag` for the gap, flag, running `sum` for the session id | pass |
+| C10 | Word count | `split`, `explode`, `groupBy().count()` | pass |
+| C11 | Flatten nested JSON | struct dot paths and `explode` | pass |
+| C12 | Rolling 7-day average | `rangeBetween` on a timestamp in seconds | pass |
+| C13 | Gaps and islands | row number difference trick | pass |
+| C14 | Join skewed keys | broadcast or salting | pass |

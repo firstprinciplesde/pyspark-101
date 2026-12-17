@@ -1,17 +1,8 @@
 import os, sys
-import pytest
-from pyspark.sql import SparkSession
 from pyspark.testing.utils import assertDataFrameEqual
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from src.cleaning import clean_status, parse_date, null_spellings_to_null, latest_per_key
-
-
-@pytest.fixture(scope="session")
-def spark():
-    s = SparkSession.builder.master("local[2]").appName("tests").config("spark.ui.enabled", "false").getOrCreate()
-    yield s
-    s.stop()
 
 
 def test_clean_status(spark):
