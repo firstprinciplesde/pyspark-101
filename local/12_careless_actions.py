@@ -42,4 +42,4 @@ for name, fn in [("careless (4 actions)", careless), ("one aggregate", one_pass)
     _, n, dt = jobs_run(spark, fn)
     print(f"{name:25} jobs={n:3}  seconds={dt:6.2f}")
 print("Spark UI: http://localhost:4040/SQL/  look at the number of files read per query. Enter to stop.")
-input()
+input() if __import__("sys").stdin.isatty() else None

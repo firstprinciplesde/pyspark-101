@@ -47,4 +47,4 @@ cust_s = cust.crossJoin(spark.range(SALT).withColumnRenamed("id", "salt").withCo
 r = salted.join(cust_s, ["customer_id", "salt"]).groupBy("segment").count().collect()
 print(sorted((x["segment"], x["count"]) for x in r))
 print("Open the Spark UI: Jobs, Stages (task time distribution), SQL (plans), Executors. Enter to stop.")
-input()
+input() if __import__("sys").stdin.isatty() else None

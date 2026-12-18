@@ -2,7 +2,7 @@
 
 # PySpark 101
 
-**Every command from the video, runnable: read and write any common format, clean and reshape data, see how Spark runs a job, and save it safely to Delta, on Databricks Free Edition and on your laptop.**
+**Every command from the video, runnable: read and write any common format, clean and reshape data, see how Spark runs a job, and save it safely to Delta, on Databricks Free Edition and in a free Colab notebook.**
 
 [Video](#) · [Interview questions](docs/interview-questions.md) · [Anti-patterns repo](https://github.com/firstprinciplesde/pyspark-anti-patterns)
 
@@ -12,7 +12,7 @@
 flowchart LR
   G[data/make_data.py<br/>messy CSV, JSON, Parquet] --> V[(Unity Catalog volume)]
   V --> N[notebooks/ on Free Edition<br/>serverless, Spark 4.2]
-  G --> L[local/ on your laptop<br/>Spark UI at :4040]
+  G --> L[local/ in Colab or on a laptop<br/>Spark UI at :4040]
   N --> D[(Delta tables)]
 ```
 
@@ -40,8 +40,9 @@ Three date formats, mixed-case status, a typo, quoted commas and line breaks ins
 |---|---|---|
 | `data/make_data.py` | Generates the dataset (seed 101, no real data) | anywhere with Python |
 | `notebooks/00` to `20` | One Databricks source notebook per chapter group | Free Edition (serverless) |
-| `local/` | Scripts that open the Spark UI: job counts per action, careless actions, plans, shuffle partitions, broadcast, skew | your laptop (needs Java 17 or 21) |
-| `tests/` | pytest tests for the cleaning functions (`assertDataFrameEqual`) | your laptop |
+| `local/` | Scripts that open the Spark UI: job counts per action, careless actions, executors, stages and tasks, Catalyst plans and rules, shuffle partitions, broadcast, skew | Colab (below) or your laptop (needs Java 17 or 21) |
+| `colab/pyspark_internals.ipynb` | One notebook that sets up Java and PySpark and runs every script in `local/`, plus the tests | [Open in Colab](https://colab.research.google.com/github/firstprinciplesde/pyspark-101/blob/main/colab/pyspark_internals.ipynb) |
+| `tests/` | pytest tests for the cleaning functions (`assertDataFrameEqual`) | Colab or your laptop |
 | `docs/interview-questions.md` | The 50 most asked questions with short answers and the coding questions | read |
 
 ## Set up your copy
@@ -49,10 +50,11 @@ Three date formats, mixed-case status, a typo, quoted commas and line breaks ins
 1. **Databricks:** sign up for [Free Edition](https://www.databricks.com/learn/free-edition). In Catalog, create schema `workspace.pyspark101` and a volume `raw` (the notebook `00_setup_data` does it).
 2. Generate the data (above) and upload the six files in `out/` to the volume, or run the generator from a Git folder.
 3. Import `notebooks/` as a Git folder (Workspace > Create > Git folder) and run them in order.
-4. **Local:** install Java 17 or 21, then `pip install pyspark pytest` and run `python local/11_actions.py` with `PYSPARK101_DATA=out`.
+4. **Colab (no install):** [open the notebook](https://colab.research.google.com/github/firstprinciplesde/pyspark-101/blob/main/colab/pyspark_internals.ipynb) and choose Runtime, Run all.
+5. **Laptop:** install Java 17 or 21, then `pip install pyspark pytest` and run `python local/11_actions.py` with `PYSPARK101_DATA=out`.
 
 > [!NOTE]
-> Free Edition is serverless only: no Spark UI, no `sparkContext`, no RDDs and no `df.cache()` (we tested: `NOT_SUPPORTED_WITH_SERVERLESS`). That is why the Spark UI chapters run locally.
+> Free Edition is serverless only: no Spark UI, no `sparkContext`, no RDDs and no `df.cache()` (we tested: `NOT_SUPPORTED_WITH_SERVERLESS`). That is why the Spark UI chapters run in Colab or locally.
 
 ## What we measured
 

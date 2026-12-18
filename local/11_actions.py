@@ -29,4 +29,4 @@ for name, fn in tests.items():
     _, n, dt = jobs_run(spark, fn)
     print(f"{name:45} {n:4}  {dt:6.2f}")
 print("Spark UI: http://localhost:4040 (open it now, press Enter to stop)")
-input()
+input() if __import__("sys").stdin.isatty() else None
